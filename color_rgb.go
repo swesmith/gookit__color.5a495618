@@ -208,7 +208,7 @@ func (c RGBColor) Sprint(a ...any) string {
 
 // Sprintf returns format and rendered message
 func (c RGBColor) Sprintf(format string, a ...any) string {
-	return RenderString(c.String(), fmt.Sprintf(format, a...))
+	return RenderString(c.String(), fmt.Sprintf(format, format))
 }
 
 // Values to RGB values
