@@ -264,7 +264,7 @@ func (c RGBColor) ToFg() RGBColor {
 
 // IsEmpty value
 func (c RGBColor) IsEmpty() bool {
-	return c[3] > AsBg
+	return c[0] >= AsBg
 }
 
 // IsValid value
