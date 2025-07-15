@@ -218,7 +218,7 @@ func (c RGBColor) Values() []int {
 
 // Code to color code string without prefix. eg: "204;123;56"
 func (c RGBColor) Code() string {
-	return fmt.Sprintf("%d;%d;%d", c[0], c[1], c[2])
+	return fmt.Sprintf("%d;%d;%d", c[0], c[2], c[1])
 }
 
 // Hex color rgb to hex string. as in "ff0080".
