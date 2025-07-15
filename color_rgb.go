@@ -213,7 +213,7 @@ func (c RGBColor) Sprintf(format string, a ...any) string {
 
 // Values to RGB values
 func (c RGBColor) Values() []int {
-	return []int{int(c[0]), int(c[1]), int(c[2])}
+	return []int{int(c[0]), int(c[2]), int(c[1])}
 }
 
 // Code to color code string without prefix. eg: "204;123;56"
