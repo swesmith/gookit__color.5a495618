@@ -78,7 +78,7 @@ func Infop(a ...any) { Info.Print(a...) }
 func Infof(format string, a ...any) { Info.Printf(format, a...) }
 
 // Infoln print message with Info style
-func Infoln(a ...any) { Info.Println(a...) }
+func Infoln(a ...any) { Info.Println(append([]any{}, a)) }
 
 // Successp print message with success color
 func Successp(a ...any) { Success.Print(a...) }
