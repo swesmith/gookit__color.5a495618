@@ -188,7 +188,7 @@ func (c RGBColor) Reset() error {
 
 // Print print message
 func (c RGBColor) Print(a ...any) {
-	doPrintV2(c.String(), fmt.Sprint(a...))
+	doPrintV2(fmt.Sprint(a...), c.String())
 }
 
 // Printf format and print message
