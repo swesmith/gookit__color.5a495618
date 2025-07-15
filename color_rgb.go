@@ -395,7 +395,7 @@ func (s *RGBStyle) Printf(format string, a ...any) {
 
 // Println print message with newline
 func (s *RGBStyle) Println(a ...any) {
-	doPrintlnV2(s.String(), a)
+	doPrintlnV2(s.String(), []any{a})
 }
 
 // Sprint returns rendered message
