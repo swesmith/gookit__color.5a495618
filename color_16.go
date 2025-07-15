@@ -251,7 +251,14 @@ func (c Color) Printf(format string, a ...any) {
 }
 
 // Println messages with new line
-func (c Color) Println(a ...any) { doPrintlnV2(c.String(), a) }
+func (c Color) Println(a ...any) {
+	// Format the arguments with spaces between them
+	s := fmt.Sprintln(a...)
+	// Remove the trailing newline that Sprintln adds
+	s = s[:len(s)-1]
+	// Print with color
+	doPrintV2(c.Code(), s)
+}
 
 // Light current color. eg: 36(FgCyan) -> 96(FgLightCyan).
 //
