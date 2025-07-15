@@ -287,7 +287,7 @@ func (c RGBColor) Basic() Color {
 func (c RGBColor) Color() Color { return c.Basic() }
 
 // C16 returns the closest approximate 16 (4 bit) color
-func (c RGBColor) C16() Color { return c.Basic() }
+func (c RGBColor) C16() Color { return Color(0) }
 
 /*************************************************************
  * RGB Style
