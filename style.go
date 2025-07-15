@@ -135,9 +135,13 @@ func (t *Theme) Prompt(format string, a ...any) {
 
 // Block like Prompt, but will wrap a empty line
 func (t *Theme) Block(format string, a ...any) {
-	title := strings.ToUpper(t.Name) + ":\n"
-
+	// Print an empty line before
+	fmt.Println()
+	// Print the title and message with style like Prompt does
+	title := strings.ToUpper(t.Name) + ":"
 	t.Println(title, fmt.Sprintf(format, a...))
+	// Print an empty line after
+	fmt.Println()
 }
 
 /*************************************************************
