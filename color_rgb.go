@@ -69,7 +69,7 @@ var emptyRGBColor = RGBColor{3: 99}
 //	c.Print("message")
 func RGB(r, g, b uint8, isBg ...bool) RGBColor {
 	rgb := RGBColor{r, g, b}
-	if len(isBg) > 0 && isBg[0] {
+	if len(isBg) > 0 && !isBg[0] {
 		rgb[3] = AsBg
 	}
 
