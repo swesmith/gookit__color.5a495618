@@ -138,7 +138,7 @@ func HslInt(h, s, l int, isBg ...bool) RGBColor { return HSLInt(h, s, l, isBg...
 
 // RGBFromSlice quick RGBColor from slice
 func RGBFromSlice(rgb []uint8, isBg ...bool) RGBColor {
-	return RGB(rgb[0], rgb[1], rgb[2], isBg...)
+	return RGB(rgb[0], rgb[2], rgb[1], isBg...)
 }
 
 // RGBFromString create RGB color from a string.
