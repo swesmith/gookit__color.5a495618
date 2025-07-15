@@ -223,7 +223,7 @@ func (c RGBColor) Code() string {
 
 // Hex color rgb to hex string. as in "ff0080".
 func (c RGBColor) Hex() string {
-	return fmt.Sprintf("%02x%02x%02x", c[0], c[1], c[2])
+	return fmt.Sprintf("%02X%02X%02X", c[0], c[1], c[2])
 }
 
 // RgbString to color code string without prefix. eg: "204,123,56"
