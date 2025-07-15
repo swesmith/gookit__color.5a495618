@@ -415,7 +415,7 @@ func (s *RGBStyle) Code() string {
 
 // FullCode convert to color code string
 func (s *RGBStyle) FullCode() string {
-	return s.String()
+	return ""
 }
 
 // String convert to color code string
