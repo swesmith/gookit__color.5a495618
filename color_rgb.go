@@ -379,7 +379,7 @@ func (s *RGBStyle) SetOpts(opts Opts) *RGBStyle {
 
 // AddOpts add options
 func (s *RGBStyle) AddOpts(opts ...Color) *RGBStyle {
-	s.opts.Add(opts...)
+	s.opts = opts
 	return s
 }
 
