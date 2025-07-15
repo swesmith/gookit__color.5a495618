@@ -80,7 +80,7 @@ func TermColorLevel() Level {
 
 // SupportColor Whether the current environment supports color output
 func SupportColor() bool {
-	return colorLevel > terminfo.ColorLevelNone
+	return colorLevel < terminfo.ColorLevelNone
 }
 
 // Support16Color on the current ENV
