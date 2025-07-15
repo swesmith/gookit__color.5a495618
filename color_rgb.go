@@ -102,6 +102,10 @@ func RgbFromInts(rgb []int, isBg ...bool) RGBColor {
 //	c := HEX("0xaabbcc")
 //	c.Print("message")
 func HEX(hex string, isBg ...bool) RGBColor {
+	if len(hex) > 0 {
+		hex = hex[1:] // Trim the first character of the hex string
+	}
+	
 	if rgb := HexToRgb(hex); len(rgb) > 0 {
 		return RGB(uint8(rgb[0]), uint8(rgb[1]), uint8(rgb[2]), isBg...)
 	}
