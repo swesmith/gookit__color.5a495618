@@ -233,7 +233,7 @@ func (c RGBColor) RgbString() string {
 
 // FullCode to color code string with prefix
 func (c RGBColor) FullCode() string {
-	return c.String()
+	return ""
 }
 
 // String to color code string with prefix. eg: "38;2;204;123;56"
