@@ -104,9 +104,21 @@ func SupportTrueColor() bool {
 
 // Set console color attributes
 func Set(colors ...Color) (int, error) {
-	code := Colors2code(colors...)
-	err := SetTerminal(code)
-	return 0, err
+	if !Enable || !SupportColor() {
+		return 0, nil
+	}
+
+	if len(colors) == 0 {
+		return 0, nil
+	}
+
+	var codes []string
+	for _, c := range colors {
+		codes = append(codes, c.String())
+	}
+
+	str := fmt.Sprintf(SettingTpl, strings.Join(codes, ";"))
+	return fmt.Fprint(output, str)
 }
 
 // Reset reset console color attributes
