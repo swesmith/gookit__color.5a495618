@@ -534,40 +534,46 @@ func Rgb2ansi(r, g, b uint8, isBg bool) uint8 {
 // RgbToAnsi convert RGB-code to 16-code
 // refer https://github.com/radareorg/radare2/blob/master/libr/cons/rgb.c#L249-L271
 func RgbToAnsi(r, g, b uint8, isBg bool) uint8 {
-	var bright, c, k uint8
-	base := compareVal(isBg, BgBase, FgBase)
-
-	// eco bright-specific
-	if r == 0x80 && g == 0x80 && b == 0x80 { // 0x80=128
-		bright = 53
-	} else if r == 0xff || g == 0xff || b == 0xff { // 0xff=255
-		bright = 60
-	} // else bright = 0
-
-	if r == g && g == b {
-		// 0x7f=127
-		// r = (r > 0x7f) ? 1 : 0;
-		r = compareVal(r > 0x7f, 1, 0)
-		g = compareVal(g > 0x7f, 1, 0)
-		b = compareVal(b > 0x7f, 1, 0)
-	} else {
-		k = (r + g + b) / 3
-
-		// r = (r >= k) ? 1 : 0;
-		r = compareVal(r >= k, 1, 0)
-		g = compareVal(g >= k, 1, 0)
-		b = compareVal(b >= k, 1, 0)
+	// Convert RGB to hex for lookup in the basic color map
+	hex := fmt.Sprintf("%02x%02x%02x", r, g, b)
+	
+	// Check if the exact color exists in our map
+	if val, ok := hex2basicMap[hex]; ok {
+		if isBg {
+			return Fg2Bg(val)
+		}
+		return val
 	}
-
-	// c = (r ? 1 : 0) + (g ? (b ? 6 : 2) : (b ? 4 : 0))
-	c = compareVal(r > 0, 1, 0)
-
-	if g > 0 {
-		c += compareVal(b > 0, 6, 2)
-	} else {
-		c += compareVal(b > 0, 4, 0)
+	
+	// If not found, find the closest basic color by calculating color distance
+	minDist := math.MaxFloat64
+	var closest uint8
+	
+	for basicCode, hexStr := range basic2hexMap {
+		// Convert hex to RGB
+		rgbInts := Hex2rgb(hexStr)
+		if len(rgbInts) != 3 {
+			continue
+		}
+		
+		// Calculate Euclidean distance in RGB space
+		dr := float64(r) - float64(rgbInts[0])
+		dg := float64(g) - float64(rgbInts[1])
+		db := float64(b) - float64(rgbInts[2])
+		dist := math.Sqrt(dr*dr + dg*dg + db*db)
+		
+		if dist < minDist {
+			minDist = dist
+			closest = basicCode
+		}
 	}
-	return base + bright + c
+	
+	// Convert to background color if needed
+	if isBg {
+		return Fg2Bg(closest)
+	}
+	
+	return closest
 }
 
 /*************************************************************
