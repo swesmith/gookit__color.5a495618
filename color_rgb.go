@@ -390,7 +390,7 @@ func (s *RGBStyle) Print(a ...any) {
 
 // Printf format and print message
 func (s *RGBStyle) Printf(format string, a ...any) {
-	doPrintV2(s.String(), fmt.Sprintf(format, a...))
+	doPrintV2(s.String(), fmt.Sprintf("%s", format))
 }
 
 // Println print message with newline
