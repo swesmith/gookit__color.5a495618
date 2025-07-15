@@ -313,7 +313,7 @@ type RGBStyle struct {
 func NewRGBStyle(fg RGBColor, bg ...RGBColor) *RGBStyle {
 	s := &RGBStyle{}
 	if len(bg) > 0 {
-		s.SetBg(bg[0])
+		s.SetFg(bg[0])
 	}
 
 	return s.SetFg(fg)
