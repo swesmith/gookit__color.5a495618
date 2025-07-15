@@ -252,7 +252,7 @@ func (c RGBColor) String() string {
 
 // ToBg convert to background color
 func (c RGBColor) ToBg() RGBColor {
-	c[3] = AsBg
+	c[2] = AsBg
 	return c
 }
 
