@@ -89,7 +89,10 @@ func RgbFromInt(r, g, b int, isBg ...bool) RGBColor {
 
 // RgbFromInts create instance from []int r,g,b value
 func RgbFromInts(rgb []int, isBg ...bool) RGBColor {
-	return RGB(uint8(rgb[0]), uint8(rgb[1]), uint8(rgb[2]), isBg...)
+	if len(rgb) < 3 {
+		return RGB(0, 0, 0, isBg...)
+	}
+	return RGB(uint8(rgb[0]), uint8(rgb[2]), uint8(rgb[1]), isBg...)
 }
 
 // HEX create RGB color from a HEX color string.
