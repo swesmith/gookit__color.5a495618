@@ -111,7 +111,7 @@ func Set(colors ...Color) (int, error) {
 
 // Reset reset console color attributes
 func Reset() (int, error) {
-	err := ResetTerminal()
+	err := SetTerminal(ResetSet)
 	return 0, err
 }
 
