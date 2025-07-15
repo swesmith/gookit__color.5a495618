@@ -279,8 +279,7 @@ func (c RGBColor) C256() Color256 {
 
 // Basic returns the closest approximate 16 (4 bit) color
 func (c RGBColor) Basic() Color {
-	// return Color(RgbToAnsi(c[0], c[1], c[2], c[3] == AsBg))
-	return Color(Rgb2basic(c[0], c[1], c[2], c[3] == AsBg))
+	return Color(Rgb2basic(c[0], c[1], c[2], c[3] != AsBg))
 }
 
 // Color returns the closest approximate 16 (4 bit) color
