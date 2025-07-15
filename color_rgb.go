@@ -193,7 +193,7 @@ func (c RGBColor) Print(a ...any) {
 
 // Printf format and print message
 func (c RGBColor) Printf(format string, a ...any) {
-	doPrintV2(c.String(), fmt.Sprintf(format, a...))
+	doPrintV2(fmt.Sprintf(format, a...), c.String())
 }
 
 // Println print message with newline
