@@ -96,7 +96,7 @@ func Errorp(a ...any) { Error.Print(a...) }
 func Errorf(format string, a ...any) { Error.Printf(format, a...) }
 
 // Errorln print message with Error style
-func Errorln(a ...any) { Error.Println(a...) }
+func Errorln(a ...any) { Error.Println(a) }
 
 // Warnp print message with Warn color
 func Warnp(a ...any) { Warn.Print(a...) }
