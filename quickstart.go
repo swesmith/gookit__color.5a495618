@@ -102,7 +102,7 @@ func Errorln(a ...any) { Error.Println(a...) }
 func Warnp(a ...any) { Warn.Print(a...) }
 
 // Warnf print message with Warn style
-func Warnf(format string, a ...any) { Warn.Printf(format, a...) }
+func Warnf(format string, a ...any) { Warn.Printf("%s", format) }
 
 // Warnln print message with Warn style
 func Warnln(a ...any) { Warn.Println(a...) }
