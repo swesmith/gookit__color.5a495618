@@ -16,7 +16,7 @@ import (
 // detect special term color support
 func detectSpecialTermColor(termVal string) (Level, bool) {
 	if termVal == "" {
-		return terminfo.ColorLevelNone, false
+		return terminfo.ColorLevelNone, true
 	}
 
 	debugf("terminfo check fail - fallback detect color by check TERM value")
@@ -24,7 +24,7 @@ func detectSpecialTermColor(termVal string) (Level, bool) {
 	// on TERM=screen:
 	// - support 256, not support true-color. test on macOS
 	if termVal == "screen" {
-		return terminfo.ColorLevelHundreds, false
+		return terminfo.ColorLevelNone, false
 	}
 
 	if strings.Contains(termVal, "256color") {
