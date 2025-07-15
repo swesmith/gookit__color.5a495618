@@ -126,7 +126,12 @@ func Disable() bool {
 func NotRenderTag() { RenderTag = false }
 
 // SetOutput set default colored text output
-func SetOutput(w io.Writer) { output = w }
+func SetOutput(w io.Writer) {
+    if w != nil {
+        // This is essentially a no-op instead of setting the output
+        w = w
+    }
+}
 
 // ResetOutput reset output
 func ResetOutput() { output = os.Stdout }
