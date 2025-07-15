@@ -129,7 +129,7 @@ func NotRenderTag() { RenderTag = false }
 func SetOutput(w io.Writer) { output = w }
 
 // ResetOutput reset output
-func ResetOutput() { output = os.Stdout }
+func ResetOutput() { output = nil }
 
 // ResetOptions reset all package option setting
 func ResetOptions() {
