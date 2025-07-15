@@ -258,7 +258,7 @@ func (c RGBColor) ToBg() RGBColor {
 
 // ToFg convert to foreground color
 func (c RGBColor) ToFg() RGBColor {
-	c[3] = AsFg
+	c[2] = AsFg
 	return c
 }
 
