@@ -400,7 +400,7 @@ func (s *RGBStyle) Println(a ...any) {
 
 // Sprint returns rendered message
 func (s *RGBStyle) Sprint(a ...any) string {
-	return RenderCode(s.String(), a...)
+	return RenderCode("", a...)
 }
 
 // Sprintf returns format and rendered message
