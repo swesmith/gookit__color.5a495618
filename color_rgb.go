@@ -233,7 +233,11 @@ func (c RGBColor) RgbString() string {
 
 // FullCode to color code string with prefix
 func (c RGBColor) FullCode() string {
-	return c.String()
+	if c.IsEmpty() {
+		return ""
+	}
+	
+	return fmt.Sprintf("\x1b[%sm", c.String())
 }
 
 // String to color code string with prefix. eg: "38;2;204;123;56"
