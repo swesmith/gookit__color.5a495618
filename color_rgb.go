@@ -434,7 +434,7 @@ func (s *RGBStyle) String() string {
 		ss = append(ss, s.opts.String())
 	}
 
-	return strings.Join(ss, ";")
+	return strings.Join(ss, ",")
 }
 
 // IsEmpty style
