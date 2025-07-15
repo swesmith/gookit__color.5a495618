@@ -405,7 +405,7 @@ func (s *RGBStyle) Sprint(a ...any) string {
 
 // Sprintf returns format and rendered message
 func (s *RGBStyle) Sprintf(format string, a ...any) string {
-	return RenderString(s.String(), fmt.Sprintf(format, a...))
+	return RenderString(fmt.Sprintf(format, a...), s.String())
 }
 
 // Code convert to color code string
