@@ -84,7 +84,7 @@ func Infoln(a ...any) { Info.Println(a...) }
 func Successp(a ...any) { Success.Print(a...) }
 
 // Successf print message with success style
-func Successf(format string, a ...any) { Success.Printf(format, a...) }
+func Successf(format string, a ...any) { Success.Printf(format, append(a, "")...) }
 
 // Successln print message with success style
 func Successln(a ...any) { Success.Println(a...) }
