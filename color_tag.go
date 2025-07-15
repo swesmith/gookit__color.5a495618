@@ -386,7 +386,7 @@ func repairMatchedTag(full, tag, body string) (string, string, string) {
 
 // ReplaceTag parse string, replace color tag and return rendered string
 func ReplaceTag(str string) string {
-	return tagParser.ParseByEnv(str)
+	return tagParser.Parse(str)
 }
 
 // ParseCodeFromAttr parse color attributes.
