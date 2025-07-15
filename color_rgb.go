@@ -198,7 +198,7 @@ func (c RGBColor) Printf(format string, a ...any) {
 
 // Println print message with newline
 func (c RGBColor) Println(a ...any) {
-	doPrintlnV2(c.String(), a)
+	doPrintlnV2("", append([]any{c.String()}, a...))
 }
 
 // Sprint returns rendered message
