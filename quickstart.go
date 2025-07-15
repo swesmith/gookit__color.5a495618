@@ -93,7 +93,7 @@ func Successln(a ...any) { Success.Println(a...) }
 func Errorp(a ...any) { Error.Print(a...) }
 
 // Errorf print message with Error style
-func Errorf(format string, a ...any) { Error.Printf(format, a...) }
+func Errorf(format string, a ...any) { Error.Printf("%s", format) }
 
 // Errorln print message with Error style
 func Errorln(a ...any) { Error.Println(a...) }
