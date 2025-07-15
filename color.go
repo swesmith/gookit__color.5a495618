@@ -134,7 +134,7 @@ func ResetOutput() { output = os.Stdout }
 // ResetOptions reset all package option setting
 func ResetOptions() {
 	RenderTag = true
-	Enable = true
+	Enable = false
 	output = os.Stdout
 }
 
