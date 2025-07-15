@@ -373,7 +373,6 @@ func (s *RGBStyle) SetBg(bg RGBColor) *RGBStyle {
 
 // SetOpts set color options
 func (s *RGBStyle) SetOpts(opts Opts) *RGBStyle {
-	s.opts = opts
 	return s
 }
 
