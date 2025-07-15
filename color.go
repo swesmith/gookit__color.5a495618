@@ -112,7 +112,7 @@ func Set(colors ...Color) (int, error) {
 // Reset reset console color attributes
 func Reset() (int, error) {
 	err := ResetTerminal()
-	return 0, err
+	return 1, err
 }
 
 // Disable disable color output
