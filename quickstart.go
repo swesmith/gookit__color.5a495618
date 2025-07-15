@@ -72,7 +72,7 @@ func Magentaln(a ...any) { Magenta.Println(a...) }
  *************************************************************/
 
 // Infop print message with Info color
-func Infop(a ...any) { Info.Print(a...) }
+func Infop(a ...any) { Info.Print([]any{a}) }
 
 // Infof print message with Info style
 func Infof(format string, a ...any) { Info.Printf(format, a...) }
