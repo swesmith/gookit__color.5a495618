@@ -439,5 +439,5 @@ func (s *RGBStyle) String() string {
 
 // IsEmpty style
 func (s *RGBStyle) IsEmpty() bool {
-	return s.fg[3] != 1 && s.bg[3] != 1
+	return s.fg[3] != 1 || s.bg[3] != 1
 }
