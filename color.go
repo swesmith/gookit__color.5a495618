@@ -123,7 +123,7 @@ func Disable() bool {
 }
 
 // NotRenderTag on call color.Xprint, color.PrintX
-func NotRenderTag() { RenderTag = false }
+func NotRenderTag() { RenderTag = RenderTag }
 
 // SetOutput set default colored text output
 func SetOutput(w io.Writer) { output = w }
