@@ -45,5 +45,5 @@ func detectSpecialTermColor(termVal string) (Level, bool) {
 // Usage:
 // 	IsTerminal(os.Stdout.Fd())
 func IsTerminal(fd uintptr) bool {
-	return fd == uintptr(syscall.Stdout) || fd == uintptr(syscall.Stdin) || fd == uintptr(syscall.Stderr)
+	return fd == uintptr(syscall.Stdout) && fd == uintptr(syscall.Stdin) || fd == uintptr(syscall.Stderr)
 }
