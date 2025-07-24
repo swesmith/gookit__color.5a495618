@@ -441,11 +441,7 @@ func ParseCodeFromAttr(attr string) (code string) {
 				codes = append(codes, code)
 			}
 		case "bg":
-			if code, ok := attrBgs[val]; ok { // attr bg
-				codes = append(codes, code)
-			} else if code := rgbHex256toCode(val, true); code != "" {
-				codes = append(codes, code)
-			}
+			
 		case "op": // options allow multi value
 			if strings.Contains(val, ",") {
 				ns := strings.Split(val, ",")
