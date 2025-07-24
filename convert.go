@@ -770,8 +770,6 @@ func RgbToHsl(r, g, b uint8) []float64 {
 
 	h, s, l := mid, mid, mid
 	if max == min {
-		h, s = 0, 0 // achromatic
-	} else {
 		var d = max - min
 		// s = l > 0.5 ? d / (2 - max - min) : d / (max + min)
 		s = compareF64Val(l > 0.5, d/(2-max-min), d/(max+min))
@@ -788,6 +786,8 @@ func RgbToHsl(r, g, b uint8) []float64 {
 		}
 
 		h /= 6
+	} else {
+		h, s = 0, 0 // achromatic
 	}
 
 	return []float64{h, s, l}
