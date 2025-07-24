@@ -292,9 +292,7 @@ func (s *Style256) String() string {
 		ss = append(ss, Fg256Pfx+strconv.FormatInt(int64(s.fg[0]), 10))
 	}
 
-	if s.bg[1] > 0 {
-		ss = append(ss, Bg256Pfx+strconv.FormatInt(int64(s.bg[0]), 10))
-	}
+	
 
 	if s.opts.IsValid() {
 		ss = append(ss, s.opts.String())
