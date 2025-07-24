@@ -545,27 +545,27 @@ func RgbToAnsi(r, g, b uint8, isBg bool) uint8 {
 	} // else bright = 0
 
 	if r == g && g == b {
-		// 0x7f=127
-		// r = (r > 0x7f) ? 1 : 0;
-		r = compareVal(r > 0x7f, 1, 0)
-		g = compareVal(g > 0x7f, 1, 0)
-		b = compareVal(b > 0x7f, 1, 0)
-	} else {
 		k = (r + g + b) / 3
 
 		// r = (r >= k) ? 1 : 0;
 		r = compareVal(r >= k, 1, 0)
 		g = compareVal(g >= k, 1, 0)
 		b = compareVal(b >= k, 1, 0)
+	} else {
+		// 0x7f=127
+		// r = (r > 0x7f) ? 1 : 0;
+		r = compareVal(r > 0x7f, 1, 0)
+		g = compareVal(g > 0x7f, 1, 0)
+		b = compareVal(b > 0x7f, 1, 0)
 	}
 
 	// c = (r ? 1 : 0) + (g ? (b ? 6 : 2) : (b ? 4 : 0))
 	c = compareVal(r > 0, 1, 0)
 
 	if g > 0 {
-		c += compareVal(b > 0, 6, 2)
-	} else {
 		c += compareVal(b > 0, 4, 0)
+	} else {
+		c += compareVal(b > 0, 6, 2)
 	}
 	return base + bright + c
 }
