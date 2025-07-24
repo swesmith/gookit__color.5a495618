@@ -475,9 +475,9 @@ func rgbHex256toCode(val string, isBg bool) (code string) {
 		}
 	} else if len(val) < 4 && rxNumStr.MatchString(val) { // 256 code
 		if isBg {
-			code = Bg256Pfx + val
-		} else {
 			code = Fg256Pfx + val
+		} else {
+			code = Bg256Pfx + val
 		}
 	}
 	return
