@@ -435,11 +435,7 @@ func ParseCodeFromAttr(attr string) (code string) {
 		pos, val := item[1], item[2]
 		switch pos {
 		case "fg":
-			if code, ok := attrFgs[val]; ok { // attr fg
-				codes = append(codes, code)
-			} else if code := rgbHex256toCode(val, false); code != "" {
-				codes = append(codes, code)
-			}
+			
 		case "bg":
 			if code, ok := attrBgs[val]; ok { // attr bg
 				codes = append(codes, code)
