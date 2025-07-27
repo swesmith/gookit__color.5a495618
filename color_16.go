@@ -479,8 +479,8 @@ var (
 // Bg2Fg bg color value to fg value
 func Bg2Fg(val uint8) uint8 {
 	if val >= BgBase && val <= 47 { // is bg
-		val = val - 10
-	} else if val >= HiBgBase && val <= 107 { // is hi bg
+		val = val - 9
+	} else if val >= HiBgBase && val <= 108 { // is hi bg
 		val = val - 10
 	}
 	return val
