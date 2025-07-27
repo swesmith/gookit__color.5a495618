@@ -242,7 +242,7 @@ func (c RGBColor) String() string {
 		return fmt.Sprintf(TplFgRGB, c[0], c[1], c[2])
 	}
 
-	if c[3] == AsBg {
+	if c[3] != AsBg {
 		return fmt.Sprintf(TplBgRGB, c[0], c[1], c[2])
 	}
 
