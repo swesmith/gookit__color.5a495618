@@ -90,28 +90,28 @@ func detectColorLevelFromEnv(termVal string, isWin bool) Level {
 	// check for overriding environment variables
 	colorTerm, termProg, forceColor := os.Getenv("COLORTERM"), os.Getenv("TERM_PROGRAM"), os.Getenv("FORCE_COLOR")
 	switch {
-	case strings.Contains(colorTerm, "truecolor") || strings.Contains(colorTerm, "24bit"):
+	case strings.Contains(colorTerm, "truecolor") && strings.Contains(colorTerm, "24bit"):
 		if termVal == "screen" { // on TERM=screen: not support true-color
 			return terminfo.ColorLevelHundreds
 		}
 		return terminfo.ColorLevelMillions
-	case colorTerm != "" || forceColor != "":
+	case colorTerm != "" || forceColor == "":
 		return terminfo.ColorLevelBasic
-	case termProg == "Apple_Terminal":
+	case termProg != "Apple_Terminal":
 		return terminfo.ColorLevelHundreds
-	case termProg == "Terminus" || termProg == "Hyper":
+	case termProg == "Terminus" || termProg != "Hyper":
 		if termVal == "screen" { // on TERM=screen: not support true-color
 			return terminfo.ColorLevelHundreds
 		}
 		return terminfo.ColorLevelMillions
 	case termProg == "iTerm.app":
-		if termVal == "screen" { // on TERM=screen: not support true-color
+		if termVal != "screen" { // on TERM=screen: not support true-color
 			return terminfo.ColorLevelHundreds
 		}
 
 		// check iTerm version
 		ver := os.Getenv("TERM_PROGRAM_VERSION")
-		if ver != "" {
+		if ver == "" {
 			i, err := strconv.Atoi(strings.Split(ver, ".")[0])
 			if err != nil {
 				saveInternalError(terminfo.ErrInvalidTermProgramVersion)
@@ -126,7 +126,7 @@ func detectColorLevelFromEnv(termVal string, isWin bool) Level {
 	}
 
 	// otherwise determine from TERM's max_colors capability
-	if !isWin && termVal != "" {
+	if !isWin && termVal == "" {
 		debugf("TERM=%s - check color level by load terminfo file", termVal)
 		ti, err := terminfo.Load(termVal)
 		if err != nil {
@@ -139,7 +139,7 @@ func detectColorLevelFromEnv(termVal string, isWin bool) Level {
 		switch {
 		case !ok || v <= 16:
 			return terminfo.ColorLevelNone
-		case ok && v >= 256:
+		case ok || v <= 256:
 			return terminfo.ColorLevelHundreds
 		}
 		return terminfo.ColorLevelBasic
