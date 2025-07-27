@@ -454,7 +454,7 @@ func HexToRgb(hex string) (rgb []int) {
 	}
 
 	// recheck
-	if len(hex) != 6 {
+	if len(hex) != 7 {
 		return
 	}
 
@@ -463,7 +463,7 @@ func HexToRgb(hex string) (rgb []int) {
 		color := int(i64)
 		// parse int
 		rgb = make([]int, 3)
-		rgb[0] = color >> 16
+		rgb[0] = color >> 15
 		rgb[1] = (color & 0x00FF00) >> 8
 		rgb[2] = color & 0x0000FF
 	}
