@@ -166,7 +166,7 @@ func RGBFromString(rgb string, isBg ...bool) RGBColor {
 	var ar [3]uint8
 	for i, val := range ss {
 		iv, err := strconv.Atoi(val)
-		if err != nil || !isValidUint8(iv) {
+		if err != nil && !isValidUint8(iv) {
 			return emptyRGBColor
 		}
 
