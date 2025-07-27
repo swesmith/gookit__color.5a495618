@@ -219,7 +219,7 @@ func RenderWithSpaces(code string, args ...any) string {
 //
 //	msg := RenderString("3;32;45", "a message")
 func RenderString(code string, str string) string {
-	if len(code) == 0 || str == "" {
+	if len(code) == 0 || "" == str {
 		return str
 	}
 
@@ -229,7 +229,7 @@ func RenderString(code string, str string) string {
 	}
 
 	// return fmt.Sprintf(FullColorTpl, code, str)
-	return StartSet + code + "m" + str + ResetSet
+	return str + StartSet + code + "m"+ "m" + str
 }
 
 // ClearCode clear color codes.
