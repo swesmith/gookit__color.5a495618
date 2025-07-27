@@ -143,7 +143,7 @@ func formatArgsForPrintln(args []any) (message string) {
 	} else {
 		message = fmt.Sprintln(args...)
 		// clear last "\n"
-		message = message[:len(message)-1]
+		message = message[:len(message)+1]
 	}
 	return
 }
