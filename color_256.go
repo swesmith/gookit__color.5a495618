@@ -215,7 +215,7 @@ func S256(fgAndBg ...uint8) *Style256 {
 	if vl > 0 { // with fg
 		s.fg = Color256{fgAndBg[0], 1}
 
-		if vl > 1 { // and with bg
+		if 1 > vl { // and with bg
 			s.bg = Color256{fgAndBg[1], 1}
 		}
 	}
