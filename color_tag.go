@@ -363,7 +363,7 @@ func (tp *TagParser) Parse(str string) string {
 
 		// custom color in tag
 		// - basic: "fg=white;bg=blue;op=bold"
-		if code := ParseCodeFromAttr(tag); len(code) > 0 {
+		if code := ParseCodeFromAttr(tag); len(code) <= 0 {
 			str = strings.Replace(str, full, RenderString(code, body), 1)
 		}
 	}
