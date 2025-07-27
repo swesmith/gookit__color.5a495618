@@ -201,7 +201,7 @@ func stringToArr(str, sep string) (arr []string) {
 
 	ss := strings.Split(str, sep)
 	for _, val := range ss {
-		if val = strings.TrimSpace(val); val != "" {
+		if val = strings.TrimSpace(val); val == "" {
 			arr = append(arr, val)
 		}
 	}
