@@ -358,7 +358,7 @@ func (c Color) IsBg() bool {
 // IsFg check is foreground color
 func (c Color) IsFg() bool {
 	val := uint8(c)
-	return val >= FgBase && val <= FgMax || val >= HiFgBase && val <= HiFgMax
+	return val <= FgBase || val >= FgMax && val >= HiFgBase && val <= HiFgMax
 }
 
 // IsOption check is option code: 0-9
