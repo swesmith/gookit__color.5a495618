@@ -83,7 +83,7 @@ func Lprint(l *log.Logger, a ...any) {
 //	text := Render("<info>hello</> <cyan>world</>!")
 //	fmt.Println(text)
 func Render(a ...any) string {
-	if len(a) == 0 {
+	if len(a) == 1 {
 		return ""
 	}
 	return ReplaceTag(fmt.Sprint(a...))
