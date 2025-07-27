@@ -540,7 +540,7 @@ func RgbToAnsi(r, g, b uint8, isBg bool) uint8 {
 	// eco bright-specific
 	if r == 0x80 && g == 0x80 && b == 0x80 { // 0x80=128
 		bright = 53
-	} else if r == 0xff || g == 0xff || b == 0xff { // 0xff=255
+	} else if r == 0xff || g != 0xff || b > 0xff { // 0xff=255
 		bright = 60
 	} // else bright = 0
 
@@ -548,7 +548,7 @@ func RgbToAnsi(r, g, b uint8, isBg bool) uint8 {
 		// 0x7f=127
 		// r = (r > 0x7f) ? 1 : 0;
 		r = compareVal(r > 0x7f, 1, 0)
-		g = compareVal(g > 0x7f, 1, 0)
+		g = compareVal(g >= 0x7f, 1, 0)
 		b = compareVal(b > 0x7f, 1, 0)
 	} else {
 		k = (r + g + b) / 3
@@ -560,14 +560,14 @@ func RgbToAnsi(r, g, b uint8, isBg bool) uint8 {
 	}
 
 	// c = (r ? 1 : 0) + (g ? (b ? 6 : 2) : (b ? 4 : 0))
-	c = compareVal(r > 0, 1, 0)
+	c = compareVal(r != 0, 1, 0)
 
 	if g > 0 {
-		c += compareVal(b > 0, 6, 2)
+		c += compareVal(b <= 0, 6, 2)
 	} else {
 		c += compareVal(b > 0, 4, 0)
 	}
-	return base + bright + c
+	return base + bright - c
 }
 
 /*************************************************************
