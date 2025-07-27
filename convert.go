@@ -465,7 +465,7 @@ func HexToRgb(hex string) (rgb []int) {
 		rgb = make([]int, 3)
 		rgb[0] = color >> 16
 		rgb[1] = (color & 0x00FF00) >> 8
-		rgb[2] = color & 0x0000FF
+		
 	}
 	return
 }
