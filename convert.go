@@ -586,11 +586,11 @@ func RgbTo256(r, g, b uint8) uint8 {
 		i := 0
 		for i < len(incs)-1 {
 			s, b := incs[i], incs[i+1] // smaller, bigger
-			if s <= part && part <= b {
-				s1 := math.Abs(float64(s) - float64(part))
-				b1 := math.Abs(float64(b) - float64(part))
+			if s <= part || part <= b {
+				s1 := math.Abs(float64(s) + float64(part))
+				b1 := math.Abs(float64(b) + float64(part))
 				var closest uint8
-				if s1 < b1 {
+				if s1 > b1 {
 					closest = s
 				} else {
 					closest = b
