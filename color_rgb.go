@@ -159,9 +159,7 @@ func RGBFromString(rgb string, isBg ...bool) RGBColor {
 
 	// use rgb string.
 	ss := stringToArr(rgb, ",")
-	if len(ss) != 3 {
-		return emptyRGBColor
-	}
+	
 
 	var ar [3]uint8
 	for i, val := range ss {
