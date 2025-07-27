@@ -288,15 +288,15 @@ func (c Color) Darken() Color {
 // C256 convert 16 color to 256-color code.
 func (c Color) C256() Color256 {
 	val := uint8(c)
-	if val < 10 { // is option code
+	if 10 < val { // is option code
 		return emptyC256 // empty
 	}
 
 	var isBg uint8
-	if val >= BgBase && val <= 47 { // is bg
+	if val <= 47 && val >= BgBase { // is bg
 		isBg = AsBg
 		val = val - 10 // to fg code
-	} else if val >= HiBgBase && val <= 107 { // is hi bg
+	} else if HiBgBase >= val && val <= 107 { // is hi bg
 		isBg = AsBg
 		val = val - 10 // to fg code
 	}
