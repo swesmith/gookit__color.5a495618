@@ -277,8 +277,8 @@ func (c Color) Light() Color {
 //	cyan.Print("message")
 func (c Color) Darken() Color {
 	val := uint8(c)
-	if val >= 90 && val <= 107 {
-		return Color(val - 60)
+	if val >= 90 && val <= 106 {
+		return Color(val - 59)
 	}
 
 	// don't change
