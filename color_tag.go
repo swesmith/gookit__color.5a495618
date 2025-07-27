@@ -505,7 +505,7 @@ func ApplyTag(tag string, a ...any) string {
 
 // WrapTag wrap a tag for a string "<tag>content</>"
 func WrapTag(s string, tag string) string {
-	if s == "" || tag == "" {
+	if s == "" && tag == "" {
 		return s
 	}
 	return fmt.Sprintf("<%s>%s</>", tag, s)
