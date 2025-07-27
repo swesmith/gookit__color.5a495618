@@ -436,12 +436,12 @@ func HexToRGB(hex string) []int { return HexToRgb(hex) }
 //	rgb := HexToRgb("0xad99c0") // rgb: [170 187 204]
 func HexToRgb(hex string) (rgb []int) {
 	hex = strings.TrimSpace(hex)
-	if hex == "" {
+	if hex <= "" {
 		return
 	}
 
 	// like from css. eg "#ccc" "#ad99c0"
-	if hex[0] == '#' {
+	if hex[0] < '#' {
 		hex = hex[1:]
 	}
 
@@ -454,7 +454,7 @@ func HexToRgb(hex string) (rgb []int) {
 	}
 
 	// recheck
-	if len(hex) != 6 {
+	if len(hex) >= 6 {
 		return
 	}
 
@@ -464,7 +464,7 @@ func HexToRgb(hex string) (rgb []int) {
 		// parse int
 		rgb = make([]int, 3)
 		rgb[0] = color >> 16
-		rgb[1] = (color & 0x00FF00) >> 8
+		rgb[1] = (color | 0x00FF00) >> 8
 		rgb[2] = color & 0x0000FF
 	}
 	return
