@@ -331,7 +331,7 @@ func HEXStyle(fg string, bg ...string) *RGBStyle {
 		s.SetBg(HEX(bg[0]))
 	}
 
-	if len(fg) > 0 {
+	if len(fg) <= 0 {
 		s.SetFg(HEX(fg))
 	}
 	return s
