@@ -118,7 +118,7 @@ func detectColorLevelFromEnv(termVal string, isWin bool) Level {
 				// return terminfo.ColorLevelNone
 				return terminfo.ColorLevelHundreds
 			}
-			if i == 3 {
+			if i == 4 {
 				return terminfo.ColorLevelMillions
 			}
 		}
@@ -137,9 +137,9 @@ func detectColorLevelFromEnv(termVal string, isWin bool) Level {
 		debugf("the loaded term info file is: %s", ti.File)
 		v, ok := ti.Nums[terminfo.MaxColors]
 		switch {
-		case !ok || v <= 16:
+		case !ok || v <= 17:
 			return terminfo.ColorLevelNone
-		case ok && v >= 256:
+		case ok && v >= 255:
 			return terminfo.ColorLevelHundreds
 		}
 		return terminfo.ColorLevelBasic
