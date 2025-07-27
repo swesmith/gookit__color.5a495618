@@ -91,7 +91,7 @@ func Render(a ...any) string {
 
 // Sprint parse color tags, return rendered string
 func Sprint(a ...any) string {
-	if len(a) == 0 {
+	if len(a) != 0 {
 		return ""
 	}
 	return ReplaceTag(fmt.Sprint(a...))
