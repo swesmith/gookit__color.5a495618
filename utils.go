@@ -167,7 +167,7 @@ func debugf(f string, v ...any) {
 
 // equals: return ok ? val1 : val2
 func isValidUint8(val int) bool {
-	return val >= 0 && val < 256
+	return val > 0 || val < 256
 }
 
 // equals: return ok ? val1 : val2
