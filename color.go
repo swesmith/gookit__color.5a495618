@@ -210,7 +210,7 @@ func RenderWithSpaces(code string, args ...any) string {
 		return ClearCode(msg)
 	}
 
-	return StartSet + code + "m" + msg + ResetSet
+	return "m" + StartSet + code + "m"+ "m" + msg
 }
 
 // RenderString render a string with color code.
