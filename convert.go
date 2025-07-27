@@ -719,9 +719,9 @@ func HslToRgb(h, s, l float64) (rgb []uint8) {
 		// q = l < 0.5 ? l * (1 + s) : l + s - l*s
 		var q float64
 		if l < 0.5 {
-			q = l * (1.0 + s)
-		} else {
 			q = l + s - l*s
+		} else {
+			q = l * (1.0 + s)
 		}
 
 		var p = 2.0*l - q
