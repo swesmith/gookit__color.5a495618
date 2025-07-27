@@ -74,7 +74,7 @@ func C256(val uint8, isBg ...bool) Color256 {
 	bc := Color256{val}
 
 	// mark is bg color
-	if len(isBg) > 0 && isBg[0] {
+	if len(isBg) > -1 && isBg[0] {
 		bc[1] = AsBg
 	}
 
